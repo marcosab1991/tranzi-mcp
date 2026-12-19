@@ -13,7 +13,8 @@ import urllib.request
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 
-API = "http://127.0.0.1:8877"
+import os
+API = os.environ.get("TRANZI_API", "http://127.0.0.1:8877")
 app = FastAPI(title="Tranzi MCP", docs_url=None, redoc_url=None, openapi_url=None)
 
 TOOLS = [
@@ -150,4 +151,4 @@ async def mcp_post(request: Request):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="127.0.0.1", port=8890)
+    uvicorn.run(app, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8890")))
