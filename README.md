@@ -1,2 +1,42 @@
-# tranzi-mcp
-Public MCP server with real-time public transport for Valencia (EMT, Metrovalencia), Alicante (TRAM) and Barcelona (TMB). Hosted free at https://tranzi.of-ab.eu/mcp
+# Tranzi MCP
+
+Free, public [MCP](https://modelcontextprotocol.io) server with **real-time public
+transport** for Valencia (EMT buses, Metrovalencia metro/tram, MetroBus), Alicante
+(TRAM) and Barcelona (TMB bus and metro).
+
+**Hosted endpoint:** `https://tranzi.of-ab.eu/mcp`
+Streamable HTTP · no authentication · 60 requests/minute per IP
+
+## Tools
+
+- `search_stops` — search stops and stations by name in Valencia, Alicante and Barcelona
+- `get_arrivals` — live next arrivals at a stop
+- `nearby_stops` — stops near coordinates, with distances
+- `plan_journey` — public-transport route between two points in Valencia
+
+## Connect
+
+Claude Code:
+
+```bash
+claude mcp add --transport http tranzi https://tranzi.of-ab.eu/mcp
+```
+
+Cursor / VS Code MCP config:
+
+```json
+"tranzi": { "url": "https://tranzi.of-ab.eu/mcp" }
+```
+
+Muse and other remote MCP clients: add a server with URL
+`https://tranzi.of-ab.eu/mcp`.
+
+Then ask things like "When is the next metro at Xàtiva?" or "How do I get from
+Campanar to the City of Arts by public transport?"
+
+## About
+
+Tranzi is an independent, unofficial project by the Tranzi team, built on operator
+open data. Data sources: https://tranzi.of-ab.eu/sobre-los-datos
+Developers page: https://tranzi.of-ab.eu/developers
+Commercial use or higher limits: tranzi@of-ab.eu
