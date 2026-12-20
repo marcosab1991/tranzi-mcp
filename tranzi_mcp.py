@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Tranzi MCP server (streamable HTTP, stateless JSON-RPC).
 
+Copyright (C) 2026 Team Tranzi
+Licensed under the GNU Affero General Public License v3.0 (see LICENSE).
+
 Public read-only tools over the local Tranzi API (127.0.0.1:8877):
 search_stops, get_arrivals, nearby_stops, plan_journey.
 No auth; nginx rate-limits /mcp. ETA responses reuse Tranzi's 30 s cache.
@@ -124,7 +127,7 @@ async def mcp_post(request: Request):
     if method == "initialize":
         result = {
             "protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2025-03-26"),
-            "capabilities": {"tools": {}},
+            "capabilities": {"tools": {}, "resources": {}, "prompts": {}},
             "serverInfo": {"name": "tranzi", "version": "1.0.0"},
             "instructions": "Real-time public transport for Valencia (EMT, Metrovalencia, MetroBus), Alicante TRAM and Barcelona TMB, by Tranzi (tranzi.of-ab.eu). Search a stop first, then get its live arrivals; or plan a journey between coordinates.",
         }
@@ -132,6 +135,12 @@ async def mcp_post(request: Request):
         result = {}
     elif method == "tools/list":
         result = {"tools": TOOLS}
+    elif method == "resources/list":
+        result = {"resources": []}
+    elif method == "resources/templates/list":
+        result = {"resourceTemplates": []}
+    elif method == "prompts/list":
+        result = {"prompts": []}
     elif method == "tools/call":
         params = msg.get("params") or {}
         try:

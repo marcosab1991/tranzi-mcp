@@ -40,3 +40,12 @@ Tranzi is an independent, unofficial project by the Tranzi team, built on operat
 open data. Data sources: https://tranzi.of-ab.eu/sobre-los-datos
 Developers page: https://tranzi.of-ab.eu/developers
 Commercial use or higher limits: tranzi@of-ab.eu
+
+## License
+
+Copyright (C) 2026 Team Tranzi
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, version 3 of the License. See [LICENSE](LICENSE) for the
+full text. SPDX-License-Identifier: AGPL-3.0-only
